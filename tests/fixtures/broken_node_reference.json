@@ -1,0 +1,51 @@
+{
+  "name": "Broken Reference Workflow",
+  "id": "wf_broken_ref_001",
+  "active": true,
+  "nodes": [
+    {
+      "id": "node_webhook_002",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [0, 300],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "test"
+      }
+    },
+    {
+      "id": "node_code_002",
+      "name": "Build Slack Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [250, 300],
+      "parameters": {
+        "jsCode": "const sid = $('Lookup Assigned Rep').item.json.sid;\nconst name = $('Lookup Assigned Rep').first().json.student_name;\nreturn { sid, name };"
+      }
+    },
+    {
+      "id": "node_slack_002",
+      "name": "Post Slack Alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 1,
+      "position": [500, 300],
+      "parameters": {
+        "channel": "C0123456",
+        "text": "= $('Build Slack Message').item.json.sid"
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": [
+      [
+        { "node": "Build Slack Message", "outputIndex": 0 }
+      ]
+    ],
+    "Build Slack Message": [
+      [
+        { "node": "Post Slack Alert", "outputIndex": 0 }
+      ]
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "name": "Unreachable Reference Workflow",
+  "id": "wf_unreachable_001",
+  "active": true,
+  "nodes": [
+    {
+      "id": "node_webhook_004",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [0, 300],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "test"
+      }
+    },
+    {
+      "id": "node_if_004",
+      "name": "IF Condition",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 1,
+      "position": [250, 300],
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "= $json.status",
+              "operation": "equal",
+              "value2": "active"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node_branch1_004",
+      "name": "Branch True",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [500, 100],
+      "parameters": {}
+    },
+    {
+      "id": "node_branch2_004",
+      "name": "Branch False",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [500, 500],
+      "parameters": {}
+    },
+    {
+      "id": "node_code_004",
+      "name": "Build Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [750, 100],
+      "parameters": {
+        "jsCode": "const val = $('Branch False').first().json.some_field;\nreturn { val };"
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": [
+      [
+        { "node": "IF Condition", "outputIndex": 0 }
+      ]
+    ],
+    "IF Condition": [
+      [
+        { "node": "Branch True", "outputIndex": 0 }
+      ],
+      [
+        { "node": "Branch False", "outputIndex": 1 }
+      ]
+    ],
+    "Branch True": [
+      [
+        { "node": "Build Message", "outputIndex": 0 }
+      ]
+    ]
+  }
+}

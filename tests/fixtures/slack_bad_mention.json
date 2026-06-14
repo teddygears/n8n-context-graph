@@ -1,0 +1,36 @@
+{
+  "name": "Slack Bad Mention Workflow",
+  "id": "wf_slack_mention_001",
+  "active": true,
+  "nodes": [
+    {
+      "id": "node_webhook_003",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [0, 300],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "test"
+      }
+    },
+    {
+      "id": "node_slack_003",
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 1,
+      "position": [500, 300],
+      "parameters": {
+        "channel": "C0123456",
+        "text": "Hello <@D0AJ3TLEVGX>, please check <@C07M37NDL2K> and also <@G01234ABCDE>"
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": [
+      [
+        { "node": "Post to Slack", "outputIndex": 0 }
+      ]
+    ]
+  }
+}

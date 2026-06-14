@@ -1,0 +1,27 @@
+{
+  "templates": [
+    {
+      "id": "trial_reminder_6h",
+      "name": "Trial Reminder 6 Hours",
+      "channel": "kakao",
+      "language": "ko",
+      "variables": ["student_name", "mentor_name", "lesson_time", "trial_lesson_id"],
+      "body": "{{student_name}}님, {{mentor_name}} 선생님과의 수업이 {{lesson_time}}에 있습니다."
+    },
+    {
+      "id": "trial_reminder_24h",
+      "name": "Trial Reminder 24 Hours",
+      "channel": "sms",
+      "language": "ko",
+      "variables": ["student_name", "trial_lesson_id", "dashboard_url"],
+      "body": "{{student_name}}님, 내일 수업이 있습니다. 자세한 내용: {{dashboard_url}}"
+    },
+    {
+      "id": "booking_alert_slack",
+      "name": "Booking Alert Slack",
+      "channel": "slack",
+      "variables": ["student_name", "parent_phone", "booking_requested_slot", "mentor_name", "tier_request"],
+      "body": "New booking request from {{student_name}} ({{parent_phone}}) for {{booking_requested_slot}} with {{mentor_name}}"
+    }
+  ]
+}

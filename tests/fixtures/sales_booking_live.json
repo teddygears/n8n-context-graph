@@ -1,0 +1,52 @@
+{
+  "name": "Sales Trial Booking Needed",
+  "id": "wf_sales_001",
+  "active": true,
+  "nodes": [
+    {
+      "id": "n01",
+      "name": "SF6 Submission Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [0, 300],
+      "parameters": {}
+    },
+    {
+      "id": "n02",
+      "name": "Lookup Assigned Rep",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 1,
+      "position": [300, 300],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT sid, student_name FROM sales_reps WHERE id = $json.rep_id"
+      }
+    },
+    {
+      "id": "n03",
+      "name": "Build Slack Message",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 1,
+      "position": [600, 300],
+      "parameters": {
+        "jsCode": "const sid = $('Lookup Assigned Rep').item.json.sid;\nconst name = $('Lookup Assigned Rep').first().json.student_name;\nreturn { sid, name, mention: '<@D0AJ3TLEVGX>' };"
+      }
+    },
+    {
+      "id": "n04",
+      "name": "Post Slack Alert",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 1,
+      "position": [900, 300],
+      "parameters": {
+        "channel": "C0123456",
+        "text": "= $('Build Slack Message').item.json.sid"
+      }
+    }
+  ],
+  "connections": {
+    "SF6 Submission Webhook": [[{"node": "Lookup Assigned Rep", "outputIndex": 0}]],
+    "Lookup Assigned Rep": [[{"node": "Build Slack Message", "outputIndex": 0}]],
+    "Build Slack Message": [[{"node": "Post Slack Alert", "outputIndex": 0}]]
+  }
+}

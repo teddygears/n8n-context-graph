@@ -1,0 +1,55 @@
+{
+  "name": "Simple Test Workflow",
+  "id": "wf_simple_001",
+  "active": true,
+  "nodes": [
+    {
+      "id": "node_webhook_001",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [0, 300],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "test"
+      }
+    },
+    {
+      "id": "node_set_001",
+      "name": "Set Fields",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 2,
+      "position": [250, 300],
+      "parameters": {
+        "values": {
+          "string": [
+            { "name": "message", "value": "Hello from test" }
+          ]
+        }
+      }
+    },
+    {
+      "id": "node_slack_001",
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 1,
+      "position": [500, 300],
+      "parameters": {
+        "channel": "C0123456",
+        "text": "= $json.message"
+      }
+    }
+  ],
+  "connections": {
+    "Webhook": [
+      [
+        { "node": "Set Fields", "outputIndex": 0 }
+      ]
+    ],
+    "Set Fields": [
+      [
+        { "node": "Post to Slack", "outputIndex": 0 }
+      ]
+    ]
+  }
+}
